@@ -1,0 +1,20 @@
+{
+  "field0": 134,
+  "field1": 256,
+  "name": "Fanave",
+  "c2": [
+    "hxxps://fewfwfwfwfwf[.]info",
+    "hxxp://196.251.107[.]171:3000"
+  ],
+  "extensions": [
+    "pdf",
+    "txt",
+    "rtf"
+  ],
+  "unused_list": [],
+  "dlg1_title": "System  Preferences",
+  "dlg1_body": "You need to configure system settings before running  application.\n\nPlease enter  password.",
+  "dlg2_title": "System  Preferences",
+  "dlg2_body": "Your Mac does not support  application. Try reinstalling or downloading version for your  system.",
+  "trailing_flags": "0101010001010000"
+}

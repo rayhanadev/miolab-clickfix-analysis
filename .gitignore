@@ -1,0 +1,58 @@
+# Deny-list of binary and dangerous artifacts. Everything else is tracked.
+# Live samples are never committed (GitHub AUP forbids hosting active malware,
+# and a committed Mach-O is an execution hazard); they are distributed via
+# MalwareBazaar / VirusTotal and referenced by SHA-256 (see samples/README.md).
+
+# --- Live executables, archives, bundles -----------------------------------
+*.bin
+*.macho
+*.dylib
+*.dll
+*.so
+*.o
+*.a
+*.exe
+*.app
+*.app/
+*.agnt
+.agnt
+*.zip
+
+# --- The sample names this campaign used (belt-and-suspenders) --------------
+Dezuboh
+Fanave
+Biyete
+samples_INFECTED.zip
+ledger-wallet.zip
+trezor-suite.zip
+*-wallet.zip
+*-suite.zip
+
+# --- Samples are referenced by hash only; keep the dir empty but for README -
+samples/*
+!samples/README.md
+
+# --- The raw binary blobs + the runnable loader scripts ---------------------
+#     (kept out on purpose; their decoded/defanged content already lives in
+#      analysis/MATERIAL.md and artifacts/.)
+layer1_plain.bin
+codesig.bin
+body_default.bin
+troubleshoot
+stage2_troubleshoot.sh.txt
+
+# --- macOS app-bundle internals (in case a bundle is ever extracted here) ---
+Contents/
+_CodeSignature/
+*.asar
+
+# --- OS / editor cruft + local-only drafts ----------------------------------
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+scratch/
+*.local.md
