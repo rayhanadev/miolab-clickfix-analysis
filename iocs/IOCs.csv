@@ -1,0 +1,54 @@
+# MioLab ("Nova") macOS ClickFix campaign — Indicators of Compromise.
+# All values are defanged (hxxp -> http/https, [.] -> .); refang only in isolated tooling.
+# Source: ../analysis/MATERIAL.md   Samples by hash: ../samples/README.md
+type,indicator_defanged,context,confidence
+url,hxxps://sites.google[.]com/view/29125/help/meet-troubleshoot-audio,Stage-1 Google Sites lure page,high
+domain,audiotroubleshooting[.]xyz,Whole-page-embed lure (Cloudflare-fronted Next.js; 404 at analysis time),high
+ipv4,172.67.160[.]44,Cloudflare IP for audiotroubleshooting[.]xyz (origin hidden),medium
+ipv4,104.21.9[.]137,Cloudflare IP for audiotroubleshooting[.]xyz (origin hidden),medium
+ipv4,209.99.191[.]32,Stage-3 staging host (Apache/2.4.52 Ubuntu; open dir listing; plain HTTP),high
+url,hxxp://209.99.191[.]32/troubleshoot,Stage-2 loader for Dezuboh (107 bytes),high
+url,hxxp://209.99.191[.]32/Biyete,Stage-2 loader for Fanave (103 bytes),high
+url,hxxp://209.99.191[.]32/Dezuboh,Stage-3 stealer download,high
+url,hxxp://209.99.191[.]32/Fanave,Stage-3 stealer download (sibling),high
+ipv4,196.251.107[.]171,Live MioLab operator panel / exfil C2 (port 3000),high
+url,hxxp://196.251.107[.]171:3000,Direct-origin C2 (MioLab Access panel; Node/Express),high
+domain,fewfwfwfwfwf[.]info,Same C2 fronted by Cloudflare (primary exfil endpoint),high
+ipv4,104.21.39[.]123,Cloudflare IP for fewfwfwfwfwf[.]info,medium
+ipv4,172.67.145[.]70,Cloudflare IP for fewfwfwfwfwf[.]info,medium
+url_path,/api/reports/upload,Loot exfil endpoint (multipart user_id/build_tag/report_file),high
+url_path,/api/download/app-bundle,Trojanized wallet bundle download (name=ledger-wallet|trezor-suite),high
+url_path,/api/agent/download,Second-stage .agnt RAT download,high
+url_path,/api/login,MioLab operator panel auth,high
+url_path,/api/verify-2fa,MioLab operator panel 2FA,high
+domain,miov2iaiaoubqosiqoiajwowiwjso[.]online,Hijacked Ledger auto-update feed (planted in app-update.yml; mio=MioLab),high
+sha256,3f50197a39bb0ae0dc78ba6915a6c6f5b1c95b1f738b2d7e2ccbdaeb219dea4e,Stage-2 loader 'troubleshoot' (text),high
+sha256,ae125ef81cf171bc8b0f6baa7d699136dcf8935a777d512b23b9706a3a016802,Stage-2 loader 'Biyete' (text),high
+sha256,a91d954fa5a9a1f167625e7ac8314a481e32a9dbee4635533b52be21be4e508b,Stealer 'Dezuboh' (fat Mach-O),high
+sha256,f284297b7bf551617553a9c19f101b3aa55f94e3fb60cab2e596e4c287908281,Stealer 'Fanave' (fat Mach-O sibling),high
+sha256,4e2c0396e96e3e5d763fdcba313ace876ca45333c7683a087698768ff2ea277f,'.agnt' second-stage RAT (fat Mach-O),high
+sha256,d067af16f5c101025913410c48b5327b37e8aa236903f6b52122c164930a3cc5,Trojan Ledger Live main executable,high
+sha256,c383789cf9809290ae2a194ed44176e4fc36fbceb0260958e481a8562b0f16c9,Trojan Ledger planted app-update.yml (SHA-1 seal +WVLPD0cPA+zgw56hXUzblNC4d8=),high
+sha256,b31e8970defc59fa7327d08db24b82e494a6fc5a2dca9054919f0505faef7d6a,Trojan Trezor Suite main executable (unsigned single-arch),high
+sha256,c69c55e37a3b7325a7892d9af6ce91e2e719b32a40c6c9e07c7222f1d876e95a,Trojan Ledger Live bundle (ledger-wallet.zip container),high
+sha256,5c965649890d39cd889b23287e759e62bfa4fcada54fe2c852645aa0c3dfb9b8,Trojan Trezor Suite bundle (trezor-suite.zip container),high
+md5,6dd0a512e4e25d256c19f3b41b6fa3b9,Stealer 'Dezuboh' (MD5 for VT/AV cross-ref),high
+md5,2e038a38cdf34371d2b64ddd92b971c0,Stealer 'Fanave' (MD5 for VT/AV cross-ref),high
+md5,26475a6e5cbc88c07778db14f98ab4bb,Loader 'troubleshoot' (MD5),high
+md5,15529c2c3da337d5ea055b87bc416061,Loader 'Biyete' (MD5),high
+codesign_id,macos-stealer-v2-555549447c37d273301e3c5f9cf8d1155034eb89,Ad-hoc signing identifier of the stealer (flags=0x2),high
+codesign_id,macos-agent-555549449eb8e9e655a0340a9c3ccc269e59dd6c,Ad-hoc signing identifier of the .agnt RAT (flags=0x2),high
+codesign_id_regex,macos-stealer-v2-[0-9a-f]{40},Builder scheme: macos-<role>-+55554944(hex 'UUID')+own-LC_UUID,high
+macho_uuid,C2965308-721D-3B5C-A50A-CD490B8B848F,Shared LC_UUID across both stealer builds,high
+bundle_id,com.ledger.live,Bundle id of trojan 'Ledger Wallet' (ad-hoc re-signed clone),medium
+bundle_id,io.trezor.TrezorSuite.dev,Bundle id of trojan 'Trezor Suite' (.dev variant; unsigned),medium
+launchagent_label,com.hlpr.agent,LaunchAgent persistence label dropped by the stealer,high
+filename,.agnt,Hidden second-stage RAT dropped in user dir,high
+path,~/.hlpr/,Hidden keystore dir (.ownrid / .pass[captured login pwd] / .keys/<Browser> Safe Storage.txt),high
+xor_key,0x248E2E4DC51184CD,Rolling-XOR config key for Dezuboh/Fanave (first 8 bytes of _g_serialized_build_info; per-build),medium
+user_id,134,MioLab operator/affiliate user_id stamped in this build's config,high
+build_tag,Dezuboh,build_tag for this sample (config 'name' field),high
+string,killall Terminal 2>/dev/null,Issued by the just-launched stealer to hide the pasted-into window,medium
+string,dscl . -authonly,Login-password validation loop (non-login GUI/agent process),medium
+applescript_text,You need to configure system settings before running  application. Please enter  password.,Fake macOS password prompt (note doubled spaces = blank product name),medium
+applescript_text,Your Mac does not support  application. Try reinstalling or downloading version for your  system.,Decoy 'unsupported' close-out dialog,medium
