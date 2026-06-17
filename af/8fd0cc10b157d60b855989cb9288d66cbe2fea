@@ -1,0 +1,26 @@
+README.md
+  s_786bd00257635f::t_e8768388b2db04 11-14
+samples/README.md
+  s_786bd00257635f::t_998bf01cb46dd5 3-24,28-32
+  s_786bd00257635f::t_d4e4cde619ce03 25-26
+iocs/IOCs.csv
+  s_786bd00257635f::t_96030e96327532 33-34
+artifacts/stage2/collection_paths.md
+  s_786bd00257635f::t_16b94dfe1667e7 134
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.8",
+  "base_commit_sha": "af8fd0cc10b157d60b855989cb9288d66cbe2fea",
+  "prompts": {},
+  "sessions": {
+    "s_786bd00257635f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3202fea5-3300-449e-b2a3-f975f928afe0",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Rayhan Noufal Arayilakath <me@rayhanadev.com>"
+    }
+  }
+}
